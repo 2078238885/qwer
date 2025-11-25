@@ -1,0 +1,1965 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="深度解析3亿银发族的旅游革命 - 数据新闻专题">
+    <title>银发旅游革命 | 数据新闻实验室</title>
+    
+    <!-- CDN资源 -->
+    <script src="https://cdn.jsdelivr.net/npm/echarts@5.4.3/dist/echarts.min.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* ============== 设计系统变量 ============== */
+        :root {
+            /* 色彩系统 - 调整为更温暖的色调 */
+            --color-primary: #ff6b6b;
+            --color-secondary: #ff8e8e;
+            --color-accent: #ff9a9e;
+            --color-success: #51cf66;
+            --color-warning: #ffd43b;
+            --color-danger: #ff6b6b;
+            --color-dark: #343a40;
+            --color-gray: #868e96;
+            --color-light: #fffaf7;
+            --color-white: #ffffff;
+            
+            /* 渐变 - 增加温暖层次 */
+            --gradient-main: linear-gradient(135deg, #ff9a9e 0%, #fecfef 25%, #fecfef 50%, #fad0c4 100%);
+            --gradient-accent: linear-gradient(135deg, #fa709a 0%, #fee140 100%);
+            --gradient-bg: linear-gradient(180deg, #fffaf7 0%, #fef2f8 50%, #fffaf7 100%);
+            
+            /* 字体 */
+            --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', sans-serif;
+            
+            /* 阴影 */
+            --shadow-sm: 0 1px 3px rgba(0,0,0,0.1);
+            --shadow-md: 0 4px 12px rgba(0,0,0,0.08);
+            --shadow-lg: 0 8px 24px rgba(0,0,0,0.1);
+            --shadow-xl: 0 16px 32px rgba(0,0,0,0.12);
+            
+            /* 动画 */
+            --transition-fast: 0.15s ease;
+            --transition-normal: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            --transition-bounce: 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            
+            /* 布局 */
+            --container-max: 1200px;
+            --section-py: 6rem;
+        }
+
+        /* ============== 全局重置 ============== */
+        *, *::before, *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 80px;
+        }
+        
+        body {
+            font-family: var(--font-sans);
+            line-height: 1.6;
+            color: var(--color-dark);
+            background: var(--gradient-bg);
+            background-attachment: fixed;
+            overflow-x: hidden;
+        }
+
+        /* ============== Hero 区域 ============== */
+        .hero-section {
+            position: relative;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--gradient-main);
+            padding: 2rem;
+            overflow: hidden;
+        }
+        
+        .hero-particles {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+        }
+        
+        .particle {
+            position: absolute;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.15);
+            animation: float 25s infinite linear;
+        }
+        
+        @keyframes float {
+            0% { transform: translateY(0) translateX(0) rotate(0deg); opacity: 0.7; }
+            25% { transform: translateY(-100px) translateX(100px) rotate(90deg); opacity: 1; }
+            50% { transform: translateY(0) translateX(200px) rotate(180deg); opacity: 0.7; }
+            75% { transform: translateY(100px) translateX(100px) rotate(270deg); opacity: 1; }
+            100% { transform: translateY(0) translateX(0) rotate(360deg); opacity: 0.7; }
+        }
+        
+        .hero-content {
+            text-align: center;
+            z-index: 2;
+            color: var(--color-white);
+            max-width: 900px;
+            opacity: 0;
+            animation: fadeInUp 1s ease forwards;
+        }
+        
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .hero-cover-container {
+            width: 100%;
+            max-width: 600px;
+            margin: 0 auto 3rem;
+            aspect-ratio: 4/3;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: var(--shadow-xl);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            transition: transform var(--transition-normal);
+        }
+        
+        .hero-cover-container:hover {
+            transform: scale(1.02) rotate(0.5deg);
+        }
+        
+        .hero-cover-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform var(--transition-normal);
+        }
+        
+        .hero-cover-container:hover .hero-cover-img {
+            transform: scale(1.05);
+        }
+        
+        .hero-title {
+            font-size: clamp(2.5rem, 8vw, 4rem);
+            font-weight: 800;
+            margin-bottom: 1rem;
+            line-height: 1.1;
+            background: linear-gradient(to right, #fff, #fff3e0);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .hero-subtitle {
+            font-size: clamp(1.2rem, 3vw, 1.8rem);
+            margin-bottom: 1.5rem;
+            opacity: 0.95;
+            font-weight: 500;
+        }
+        
+        .hero-description {
+            font-size: 1.2rem;
+            line-height: 1.7;
+            opacity: 0.9;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        .scroll-indicator {
+            position: absolute;
+            bottom: 40px;
+            left: 50%;
+            transform: translateX(-50%);
+            color: var(--color-white);
+            cursor: pointer;
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            width: 60px;
+            height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition-normal);
+            animation: bounce 2s infinite;
+        }
+        
+        .scroll-indicator:hover {
+            background: rgba(255, 255, 255, 0.25);
+            transform: translateX(-50%) translateY(-5px);
+        }
+        
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateX(-50%) translateY(0); }
+            40% { transform: translateX(-50%) translateY(-15px); }
+            60% { transform: translateX(-50%) translateY(-7px); }
+        }
+
+        /* ============== 智能导航 ============== */
+        nav {
+            position: sticky;
+            top: 0;
+            background: rgba(255, 250, 247, 0.95);
+            backdrop-filter: blur(20px);
+            box-shadow: var(--shadow-md);
+            z-index: 1000;
+            transition: var(--transition-normal);
+        }
+        
+        nav.hidden {
+            transform: translateY(-100%);
+        }
+        
+        .nav-container {
+            max-width: var(--container-max);
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+        
+        nav ul {
+            display: flex;
+            justify-content: center;
+            list-style: none;
+            padding: 1rem 0;
+            gap: 2rem;
+            overflow-x: auto;
+            scrollbar-width: none;
+        }
+        
+        nav ul::-webkit-scrollbar {
+            display: none;
+        }
+        
+        nav a {
+            text-decoration: none;
+            color: var(--color-gray);
+            font-weight: 500;
+            font-size: 0.95rem;
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+            transition: var(--transition-fast);
+            white-space: nowrap;
+            position: relative;
+        }
+        
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 50%;
+            width: 0;
+            height: 2px;
+            background: var(--color-accent);
+            transition: var(--transition-normal);
+            transform: translateX(-50%);
+        }
+        
+        nav a:hover,
+        nav a.active {
+            color: var(--color-accent);
+            background: rgba(255, 154, 158, 0.1);
+        }
+        
+        nav a.active::after {
+            width: 70%;
+        }
+
+        /* ============== 通用区块样式 ============== */
+        .section {
+            max-width: var(--container-max);
+            margin: 0 auto;
+            padding: var(--section-py) 2rem;
+            opacity: 0;
+            transform: translateY(30px);
+            position: relative;
+        }
+        
+        /* 板块间装饰线 */
+        .section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 10%;
+            right: 10%;
+            height: 1px;
+            background: linear-gradient(to right, transparent, rgba(255,154,158,0.3), transparent);
+        }
+        
+        .section.visible {
+            animation: sectionReveal var(--transition-bounce) forwards;
+        }
+        
+        @keyframes sectionReveal {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .section-title {
+            font-size: 2.5rem;
+            text-align: center;
+            margin-bottom: 4rem;
+            color: var(--color-dark);
+            font-weight: 700;
+            position: relative;
+        }
+        
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -1rem;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: var(--gradient-accent);
+            border-radius: 2px;
+        }
+
+        /* ============== 导语部分 ============== */
+        .intro-text {
+            max-width: 800px;
+            margin: 0 auto 3rem;
+            font-size: 1.1rem;
+            line-height: 1.8;
+        }
+        
+        .intro-text p {
+            margin-bottom: 1.5rem;
+            position: relative;
+            padding-left: 1.5rem;
+        }
+        
+        .intro-text p::before {
+            content: '•';
+            position: absolute;
+            left: 0;
+            color: var(--color-accent);
+            font-size: 1.5rem;
+            line-height: 1;
+        }
+        
+        .video-container {
+            background: var(--gradient-accent);
+            border-radius: 16px;
+            padding: 3rem 2rem;
+            margin: 3rem 0;
+            text-align: center;
+            color: var(--color-white);
+            box-shadow: var(--shadow-lg);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .video-container::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.2) 0%, transparent 70%);
+            animation: shimmer 6s infinite linear;
+        }
+        
+        @keyframes shimmer {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        .video-actions {
+            position: relative;
+            z-index: 2;
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+            margin-top: 2rem;
+        }
+        
+        .video-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.8rem;
+            background: var(--color-success);
+            color: white;
+            padding: 1rem 2rem;
+            border-radius: 12px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.1rem;
+            transition: var(--transition-normal);
+            border: none;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .video-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+            transition: 0.5s;
+        }
+        
+        .video-btn:hover::before {
+            left: 100%;
+        }
+        
+        .video-btn:hover {
+            transform: translateY(-3px) scale(1.02);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+        }
+        
+        .video-btn.secondary {
+            background: transparent;
+            border: 2px solid rgba(255,255,255,0.4);
+        }
+        
+        .video-btn.secondary:hover {
+            background: rgba(255,255,255,0.15);
+            border-color: rgba(255,255,255,0.7);
+        }
+
+        /* ============== 静态数据表格样式 ============== */
+        .data-table-container {
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(10px);
+            border-radius: 16px;
+            padding: 2.5rem;
+            box-shadow: var(--shadow-lg);
+            margin: 3rem 0;
+            border: 1px solid rgba(255, 154, 158, 0.15);
+            overflow-x: auto;
+        }
+
+        .table-header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .table-title {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--color-dark);
+            margin-bottom: 0.5rem;
+        }
+
+        .table-subtitle {
+            color: var(--color-gray);
+            font-size: 1rem;
+            margin-bottom: 1.5rem;
+            line-height: 1.6;
+        }
+
+        .data-table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0;
+            font-size: 0.95rem;
+            border-radius: 12px;
+            overflow: hidden;
+            min-width: 600px;
+        }
+
+        .data-table th {
+            background: var(--gradient-accent);
+            color: var(--color-white);
+            padding: 1.2rem 1rem;
+            font-weight: 600;
+            text-align: left;
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+
+        .data-table th:first-child {
+            text-align: center;
+            width: 120px;
+        }
+
+        .data-table th:nth-child(2) {
+            text-align: right;
+            width: 150px;
+        }
+
+        .data-table th:nth-child(3) {
+            text-align: right;
+            width: 120px;
+        }
+
+        .data-table th:nth-child(4) {
+            text-align: center;
+            width: 100px;
+        }
+
+        .data-table td {
+            padding: 1rem;
+            border-bottom: 1px solid rgba(255, 154, 158, 0.1);
+            transition: background var(--transition-fast);
+        }
+
+        .data-table tbody tr:hover {
+            background: rgba(255, 205, 210, 0.08);
+            transform: translateY(-1px);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.05);
+        }
+
+        .data-table .highlight-row {
+            background: linear-gradient(135deg, rgba(255, 154, 158, 0.12) 0%, rgba(254, 207, 239, 0.08) 100%);
+            font-weight: 600;
+        }
+
+        .data-table .highlight-row td {
+            border-bottom: 2px solid var(--color-accent);
+        }
+
+        .prov-name {
+            font-weight: 600;
+            color: var(--color-dark);
+        }
+
+        .prov-value {
+            text-align: right;
+            font-variant-numeric: tabular-nums;
+            font-weight: 500;
+        }
+
+        .prov-percent {
+            text-align: right;
+            font-size: 1.1rem;
+            font-weight: 600;
+        }
+
+        .prov-rank {
+            text-align: center;
+            font-weight: 600;
+        }
+
+        .rank-badge {
+            display: inline-block;
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            min-width: 40px;
+        }
+
+        .rank-top-5 {
+            background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+            color: white;
+            box-shadow: 0 2px 8px rgba(255, 107, 107, 0.3);
+        }
+
+        .rank-top-10 {
+            background: rgba(255, 154, 158, 0.15);
+            color: var(--color-primary);
+        }
+
+        .rank-top-20 {
+            background: rgba(255, 212, 59, 0.15);
+            color: #e6b800;
+        }
+
+        .rank-low {
+            background: rgba(81, 207, 102, 0.15);
+            color: var(--color-success);
+        }
+
+        .level-high {
+            color: var(--color-danger);
+            font-weight: 700;
+        }
+
+        .level-medium {
+            color: #ff9800;
+            font-weight: 600;
+        }
+
+        .level-low {
+            color: var(--color-success);
+            font-weight: 600;
+        }
+
+        .level-indicator {
+            display: inline-block;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            margin-right: 0.5rem;
+            vertical-align: middle;
+        }
+
+        .level-high .level-indicator {
+            background: var(--color-danger);
+        }
+
+        .level-medium .level-indicator {
+            background: #ff9800;
+        }
+
+        .level-low .level-indicator {
+            background: var(--color-success);
+        }
+
+        /* 表格统计卡片 */
+        .table-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2.5rem;
+        }
+
+        .stat-card {
+            background: rgba(255, 255, 255, 0.7);
+            padding: 1.5rem;
+            border-radius: 12px;
+            text-align: center;
+            border: 1px solid rgba(255, 154, 158, 0.1);
+            transition: var(--transition-normal);
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-md);
+            background: var(--color-white);
+        }
+
+        .stat-value {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--color-accent);
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-label {
+            color: var(--color-gray);
+            font-size: 0.9rem;
+        }
+
+        /* ============== 卡片系统 ============== */
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2rem;
+            margin: 3rem 0;
+        }
+        
+        .card {
+            background: rgba(255, 255, 255, 0.85);
+            border-radius: 16px;
+            padding: 2.5rem;
+            box-shadow: var(--shadow-md);
+            transition: var(--transition-normal);
+            position: relative;
+            overflow: hidden;
+            border-top: 4px solid var(--color-accent);
+        }
+        
+        .card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-xl);
+            background: var(--color-white);
+        }
+        
+        .card-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 12px;
+            background: var(--gradient-accent);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            margin-bottom: 1.5rem;
+            box-shadow: var(--shadow-sm);
+        }
+        
+        .card h3 {
+            color: var(--color-dark);
+            margin-bottom: 1rem;
+            font-size: 1.5rem;
+        }
+        
+        .card ul {
+            list-style: none;
+        }
+        
+        .card li {
+            padding: 0.8rem 0;
+            padding-left: 1.5rem;
+            position: relative;
+            border-bottom: 1px solid #f1e6e6;
+            transition: var(--transition-fast);
+        }
+        
+        .card li:last-child {
+            border-bottom: none;
+        }
+        
+        .card li:hover {
+            background: rgba(255, 205, 210, 0.1);
+            border-radius: 6px;
+            padding-left: 2rem;
+        }
+        
+        .card li::before {
+            content: '→';
+            position: absolute;
+            left: 0;
+            color: var(--color-accent);
+            font-weight: bold;
+        }
+
+        /* ============== 可折叠细节组件 ============== */
+        .collapsible-section {
+            margin: 2rem 0;
+        }
+        
+        .collapsible-header {
+            background: rgba(255, 255, 255, 0.6);
+            padding: 1.5rem;
+            border-radius: 12px;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: var(--transition-normal);
+            border: 1px solid rgba(255, 154, 158, 0.2);
+            box-shadow: var(--shadow-sm);
+        }
+        
+        .collapsible-header:hover {
+            background: rgba(255, 205, 210, 0.2);
+            border-color: var(--color-accent);
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-md);
+        }
+        
+        .collapsible-header h4 {
+            font-size: 1.2rem;
+            color: var(--color-dark);
+            margin: 0;
+        }
+        
+        .collapsible-icon {
+            font-size: 1.5rem;
+            color: var(--color-accent);
+            transition: var(--transition-bounce);
+            width: 30px;
+            height: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            background: rgba(255, 154, 158, 0.1);
+        }
+        
+        .collapsible-header.expanded .collapsible-icon {
+            transform: rotate(45deg);
+        }
+        
+        .collapsible-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.5s cubic-bezier(0.4, 0, 0.2, 1), padding 0.5s ease;
+            background: rgba(255, 255, 255, 0.7);
+            border-radius: 0 0 12px 12px;
+            margin-top: -8px;
+            padding: 0 1.5rem;
+            border-left: 1px solid rgba(255, 154, 158, 0.1);
+            border-right: 1px solid rgba(255, 154, 158, 0.1);
+            border-bottom: 1px solid rgba(255, 154, 158, 0.1);
+        }
+        
+        .collapsible-content.expanded {
+            max-height: 3000px;
+            padding: 2rem 1.5rem;
+            margin-top: 0;
+            background: rgba(255, 255, 255, 0.9);
+        }
+        
+        .collapsible-content p {
+            margin-bottom: 1rem;
+            line-height: 1.7;
+        }
+        
+        .collapsible-content ul {
+            list-style: none;
+            padding-left: 0;
+        }
+        
+        .collapsible-content li {
+            padding: 0.8rem 0;
+            padding-left: 2rem;
+            position: relative;
+            border-bottom: 1px solid #f1e6e6;
+        }
+        
+        .collapsible-content li:last-child {
+            border-bottom: none;
+        }
+        
+        .collapsible-content li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: var(--color-success);
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+
+        /* ============== H5模拟器 ============== */
+        .h5-simulator {
+            background: var(--gradient-accent);
+            border-radius: 16px;
+            padding: 4rem 2rem;
+            margin: 3rem 0;
+            text-align: center;
+            color: var(--color-white);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .h5-device {
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 24px;
+            padding: 1rem;
+            margin: 2rem auto 0;
+            max-width: 375px;
+            box-shadow: var(--shadow-xl);
+            transition: var(--transition-normal);
+        }
+        
+        .h5-device:hover {
+            transform: rotateY(-5deg) scale(1.02);
+        }
+        
+        .h5-screen {
+            background: var(--color-light);
+            border-radius: 20px;
+            padding: 2rem;
+            min-height: 600px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            gap: 1.5rem;
+        }
+        
+        .h5-placeholder {
+            text-align: center;
+            color: var(--color-gray);
+        }
+        
+        .h5-placeholder p:first-child {
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+            color: var(--color-dark);
+            font-weight: 600;
+        }
+        
+        .h5-features {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.8rem;
+            justify-content: center;
+            margin-top: 1.5rem;
+        }
+        
+        .h5-feature-tag {
+            padding: 0.5rem 1rem;
+            background: rgba(255, 154, 158, 0.15);
+            border-radius: 20px;
+            font-size: 0.875rem;
+            color: var(--color-accent);
+            font-weight: 500;
+        }
+
+        /* ============== 结语 - 应用方案一 ============== */
+        .conclusion {
+            background: var(--gradient-main);
+            color: var(--color-white);
+            text-align: center;
+            padding: 6rem 2rem;
+            border-radius: 16px;
+            margin: 6rem 0 3rem;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        /* 流动线条动画 */
+        .conclusion::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                linear-gradient(45deg, 
+                    transparent 30%, 
+                    rgba(255,255,255,0.15) 50%, 
+                    transparent 70%
+                );
+            animation: waveMove 15s linear infinite;
+        }
+        
+        @keyframes waveMove {
+            0% { transform: translateX(-100%) rotate(0deg); }
+            100% { transform: translateX(100%) rotate(360deg); }
+        }
+        
+        .conclusion h2 {
+            font-size: 2.5rem;
+            margin-bottom: 2rem;
+            position: relative;
+            z-index: 2;
+            text-shadow: 0 2px 10px rgba(0,0,0,0.2);
+        }
+        
+        .conclusion p {
+            max-width: 700px;
+            margin: 0 auto 1.5rem;
+            font-size: 1.2rem;
+            line-height: 1.7;
+            position: relative;
+            z-index: 2;
+            opacity: 0.95;
+            text-shadow: 0 1px 5px rgba(0,0,0,0.2);
+        }
+
+        /* ============== 响应式设计 ============== */
+        @media (max-width: 768px) {
+            :root {
+                --section-py: 4rem;
+            }
+            
+            .hero-title {
+                font-size: 2.5rem;
+            }
+            
+            .hero-cover-container {
+                max-width: 90%;
+            }
+            
+            .section-title {
+                font-size: 2rem;
+            }
+            
+            .data-table-container {
+                padding: 1.5rem;
+            }
+            
+            .data-table {
+                font-size: 0.875rem;
+            }
+            
+            .data-table th,
+            .data-table td {
+                padding: 0.8rem 0.5rem;
+            }
+            
+            .data-table th:first-child,
+            .data-table th:nth-child(2),
+            .data-table th:nth-child(3),
+            .data-table th:nth-child(4) {
+                width: auto;
+            }
+            
+            .stat-value {
+                font-size: 1.5rem;
+            }
+            
+            .video-actions {
+                flex-direction: column;
+            }
+            
+            .video-btn {
+                width: 100%;
+                justify-content: center;
+            }
+            
+            .conclusion h2 {
+                font-size: 2rem;
+            }
+            
+            .conclusion p {
+                font-size: 1.1rem;
+            }
+        }
+
+        /* ============== 打印样式 ============== */
+        @media print {
+            nav, .scroll-indicator, .video-container {
+                display: none;
+            }
+            
+            .section {
+                padding: 2rem 0;
+                opacity: 1;
+            }
+            
+            .data-table-container {
+                box-shadow: none;
+                border: 1px solid #ccc;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Hero 区域 -->
+    <section class="hero-section" id="home">
+        <div class="hero-particles" id="particles"></div>
+        <div class="hero-content">
+            <div class="hero-cover-container">
+                <img src="夕阳醉游.png" alt="银发旅游革命封面" class="hero-cover-img">
+            </div>
+            <h1 class="hero-title">银发旅游革命</h1>
+            <p class="hero-subtitle">3亿老年人的旅行新纪元</p>
+            <p class="hero-description">
+                当爸妈的朋友圈比我们的旅行地图更丰富<br>
+                一场关于尊严与机遇的银发经济正在崛起
+            </p>
+        </div>
+        <div class="scroll-indicator" onclick="scrollToSection('intro')">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2">
+                <path d="M12 5v14M5 12l7 7 7-7"/>
+            </svg>
+        </div>
+    </section>
+
+    <!-- 智能导航 -->
+    <nav id="navbar">
+        <div class="nav-container">
+            <ul>
+                <li><a href="#home" data-section="home">首页</a></li>
+                <li><a href="#intro" data-section="intro">导语</a></li>
+                <li><a href="#market" data-section="market">市场规模</a></li>
+                <li><a href="#policy" data-section="policy">政策支持</a></li>
+                <li><a href="#risk" data-section="risk">风险模拟</a></li>
+                <li><a href="#law" data-section="law">法律保障</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- 导语部分 -->
+    <section class="section" id="intro">
+        <h2 class="section-title">新老年群体的旅行革命</h2>
+        <div class="intro-text">
+            <p>你有没有发现，爸妈的朋友圈，比我们的旅行地图还要丰富？</p>
+            <p>他们错峰出行，避开人潮；他们舍得花钱，只为看一眼向往的风景；他们刷着短视频，订着民宿，甚至比我们还懂怎么"薅羊毛"。</p>
+            <p>这不再是那个"舍不得花钱"的父辈，而是一个被3亿庞大体量重新定义的"新老年群体"。当政策为他们打开一扇扇门，数据告诉我们：一场属于银发族的旅行革命，已经到来。</p>
+        </div>
+
+        <div class="video-container">
+            <h3 style="margin-bottom: 1rem; font-size: 1.8rem;">视频解读：银发旅游真相调查</h3>
+            <p style="margin-bottom: 2rem; opacity: 0.9;">点击跳转到B站观看完整调研视频</p>
+            
+            <div class="video-actions">
+                <button class="video-btn" onclick="window.open('https://www.bilibili.com/video/BV1vfUtB4Ei6/?share_source=copy_web&vd_source=bfa66a2eb42cdffbb96f2e533c94c869', '_blank')">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M8 5v14l11-7z"/>
+                    </svg>
+                    前往B站观看
+                </button>
+            </div>
+            
+            <div style="margin-top: 1.5rem; font-size: 0.9rem; opacity: 0.85;">
+                <p>💡 提示：视频已上传至B站，点击按钮将在新窗口打开</p>
+                <div style="background: rgba(255,255,255,0.2); padding: 0.5rem 1rem; border-radius: 20px; display: inline-block; margin-top: 0.5rem;">
+                    📺 平台：哔哩哔哩
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 市场规模 -->
+    <section class="section" id="market">
+        <h2 class="section-title">中国各省份老年人口分布(抽样调查，不含港澳台）</h2>
+        
+        <!-- 静态数据表格 -->
+        <div class="data-table-container">
+            <div class="table-header">
+                <div class="table-title">中国各省份老年人口分布数据表</div>
+                <div class="table-subtitle">
+                    数据说明：2023年国家统计局抽样调查数据，不含港澳台地区<br>
+                    <span style="color: var(--color-accent); font-weight: 600;">重度老龄化标准：老年人口占比 ≥ 14%</span>
+                </div>
+            </div>
+
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>省份</th>
+                        <th>抽样老年人口</th>
+                        <th>老年人口占比</th>
+                        <th>全国排名</th>
+                    </tr>
+                </thead>
+                <tbody id="province-data-tbody">
+                    <!-- 数据将通过JavaScript动态生成 -->
+                </tbody>
+            </table>
+
+            <div class="table-stats">
+                <div class="stat-card">
+                    <div class="stat-value" id="high-aging-count">11</div>
+                    <div class="stat-label">重度老龄化省市</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value" id="max-percentage">21.1%</div>
+                    <div class="stat-label">最高占比（辽宁）</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value">3亿+</div>
+                    <div class="stat-label">全国老年人口</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value">15.4%</div>
+                    <div class="stat-label">全国平均占比</div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- 市场深度分析折叠板块 -->
+        <div class="collapsible-section">
+            <div class="collapsible-header" onclick="toggleCollapsible(this)">
+                <h4>📊 深度数据分析：老年人口分布与旅游潜力</h4>
+                <div class="collapsible-icon">+</div>
+            </div>
+            <div class="collapsible-content">
+                <p><strong>数据趋势分析：</strong></p>
+                <ul>
+                    <li>辽宁、上海、重庆等11省市已进入重度老龄化，这些地区正是老年旅游的核心市场，占比超全国平均线15.4%</li>
+                    <li>西藏、新疆、广东等省份老龄化程度较低，但绝对人口数量大，是未来银发旅游的潜力市场</li>
+                    <li>从辽宁的21.1%到西藏的6.1%，差距达3倍以上，意味着各地旅游策略需因地制宜</li>
+                </ul>
+                <p style="margin-top: 1rem;"><strong>市场启示：</strong></p>
+                <ul>
+                    <li><strong>高占比地区（辽宁、上海等）：</strong>应侧重"深度康养游""旅居养老"产品，满足高频次、长周期需求</li>
+                    <li><strong>高增长地区（广东、浙江等）：</strong>应开发"轻量级短途游""家庭亲子游"，抓住新老年群体消费力</li>
+                    <li><strong>低占比地区（西藏、新疆等）：</strong>可打造"圆梦之旅""探险养生游"等特色产品，吸引全国老年游客</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- 政策支持 -->
+    <section class="section" id="policy">
+        <h2 class="section-title">政策红利全面释放</h2>
+        
+        <!-- 法律基础折叠板块 -->
+        <div class="collapsible-section">
+            <div class="collapsible-header" onclick="toggleCollapsible(this)">
+                <h4>📜 国家法律保障：《老年人权益保障法》第五十九条</h4>
+                <div class="collapsible-icon">+</div>
+            </div>
+            <div class="collapsible-content">
+                <p>《中华人民共和国老年人权益保障法》第五十九条明确规定：</p>
+                <blockquote style="background: #fff3cd; border-left: 4px solid var(--color-accent); padding: 1rem; margin: 1rem 0; border-radius: 4px;">
+                    <strong>"博物馆、美术馆、科技馆、纪念馆、公共图书馆、文化馆、影剧院、体育场馆、公园、旅游景点等场所，应当对老年人免费或者优惠开放。"</strong>
+                </blockquote>
+                <p>这为老年人旅游优惠提供了最高层级的法律基础，任何景区不得无故拒绝执行。</p>
+            </div>
+        </div>
+        
+        <!-- 最新政策折叠板块 -->
+        <div class="collapsible-section">
+            <div class="collapsible-header" onclick="toggleCollapsible(this)">
+                <h4>🆕 2025年最新国家政策解读</h4>
+                <div class="collapsible-icon">+</div>
+            </div>
+            <div class="collapsible-content">
+                <ul>
+                    <li><strong>国务院《关于进一步培育新增长点 繁荣文化和旅游消费的若干措施》（2025年1月）</strong>
+                        <p>要求提升老年人文旅服务品质，发展银发经济，推广康养、慢游、家庭游等旅游产品。将老年人旅游从社会福利上升为国家经济战略。</p>
+                    </li>
+                    <li><strong>多部门联合指导意见（2025年4月）</strong>
+                        <p>民政部、教育部等发布《关于支持老年人社会参与推动实现老有所为的指导意见》，核心亮点：以健康状况取代年龄约束，让游客不因年龄数字被限制出行。</p>
+                    </li>
+                    <li><strong>铁路出行优惠（2025年4月1日起）</strong>
+                        <p>年满60周岁老年人成为铁路常旅客会员后，乘坐火车每满1000元可获15000积分，可抵扣150元车费，相当于享受<strong>8.5折</strong>优惠。</p>
+                    </li>
+                </ul>
+            </div>
+        </div>
+        
+        <!-- 地方优惠折叠板块 -->
+        <div class="collapsible-section">
+            <div class="collapsible-header" onclick="toggleCollapsible(this)">
+                <h4>🏞️ 地方景区优惠标准详解（点击查看各地差异）</h4>
+                <div class="collapsible-icon">+</div>
+            </div>
+            <div class="collapsible-content">
+                <div class="card-grid" style="margin-top: 1rem;">
+                    <div class="card">
+                        <div class="card-icon">🎖️</div>
+                        <h3>60周岁及以上免票（力度最大）</h3>
+                        <ul>
+                            <li><strong>山西省：</strong>所有国有A级旅游景区对60岁以上老人免门票（2020年起）</li>
+                            <li><strong>山东省：</strong>所有国有A级旅游景区免门票，同时公交地铁全免费（2021年起）</li>
+                            <li><strong>河南省：</strong>所有国有A级旅游景区免门票（2020年4月起）</li>
+                        </ul>
+                    </div>
+                    <div class="card">
+                        <div class="card-icon">🎫</div>
+                        <h3>65周岁及以上免票，60-65周岁半价</h3>
+                        <ul>
+                            <li><strong>四川省：</strong>65岁及以上免门票；60-65岁非法定节假日免票，法定节假日半价</li>
+                            <li><strong>贵州省：</strong>65岁及以上免门票（2025年1月1日起实施）</li>
+                            <li><strong>杭州西湖：</strong>60-69周岁门票半价，70周岁及以上免门票（不含游船等二次消费）</li>
+                        </ul>
+                    </div>
+                    <div class="card">
+                        <div class="card-icon">⚠️</div>
+                        <h3>重要注意事项</h3>
+                        <ul>
+                            <li><strong>身份凭证：</strong>需携带身份证或老年证，部分景区支持电子身份证</li>
+                            <li><strong>景区性质差异：</strong>国有A级景区优惠力度普遍大于民营或地市级以下景区</li>
+                            <li><strong>陪同要求：</strong>部分景区对高龄或行动不便老人要求有陪同人员才能免费参观</li>
+                            <li><strong>二次消费：</strong>免门票不含景区内的观光车、游船、索道等项目</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="card-grid" style="margin-top: 2rem;">
+            <div class="card">
+                <div class="card-icon">💰</div>
+                <h3>经济减负</h3>
+                <ul>
+                    <li>国有A级景区门票免费/半价</li>
+                    <li>铁路常旅客积分8.5折优惠</li>
+                    <li>公交地铁全免费（山东等地）</li>
+                    <li>年均节省数百亿元</li>
+                </ul>
+            </div>
+            <div class="card">
+                <div class="card-icon">🏥</div>
+                <h3>安全保障</h3>
+                <ul>
+                    <li>《旅行社老年旅游服务规范》</li>
+                    <li>75岁以上需家属签字陪同</li>
+                    <li>大团配备随团医生</li>
+                    <li>连续乘车不超过2小时</li>
+                </ul>
+            </div>
+            <div class="card">
+                <div class="card-icon">♿</div>
+                <h3>设施适老</h3>
+                <ul>
+                    <li>景区无障碍设施改造</li>
+                    <li>数字鸿沟针对性解决</li>
+                    <li>线上认证便捷服务</li>
+                    <li>家属陪同优惠政策</li>
+                </ul>
+            </div>
+        </div>
+        
+        <!-- 政策好处深度分析折叠板块 -->
+        <div class="collapsible-section" style="margin-top: 2rem;">
+            <div class="collapsible-header" onclick="toggleCollapsible(this)">
+                <h4>💡 政策红利的多维价值分析（点击展开）</h4>
+                <div class="collapsible-icon">+</div>
+            </div>
+            <div class="collapsible-content">
+                <div style="display: grid; gap: 1.5rem;">
+                    <div style="background: #e8f5e9; padding: 1.5rem; border-radius: 8px; border-left: 4px solid #4caf50;">
+                        <h4 style="color: #2e7d32; margin-bottom: 0.5rem;">💰 经济层面：直接减负释放消费潜力</h4>
+                        <p>以国有A级景区平均门票80-120元计算，一位65岁以上老人游览5个景点可节省400-600元。按2024年末全国60岁以上人口3.1亿测算，每年为老年群体减免的门票费用可达数百亿元，使老年人旅游支出平均降低40%以上，直接释放了银发族的消费潜力。</p>
+                    </div>
+                    <div style="background: #e3f2fd; padding: 1.5rem; border-radius: 8px; border-left: 4px solid #2196f3;">
+                        <h4 style="color: #1565c0; margin-bottom: 0.5rem;">🌐 社会参与：促进融合与精神富足</h4>
+                        <p>法律明确规定的"免费或优惠开放"，保障了老年人平等享受公共文化资源的权利，打破了"数字鸿沟"和"经济门槛"造成的隔离。当老年人能够自由参观博物馆、美术馆时，不仅获得了身心愉悦，更在旅游过程中保持了与社会的连接，延缓了认知衰退，实现了"老有所乐、老有所学"的社会目标。</p>
+                    </div>
+                    <div style="background: #f3e5f5; padding: 1.5rem; border-radius: 8px; border-left: 4px solid #9c27b0;">
+                        <h4 style="color: #7b1fa2; margin-bottom: 0.5rem;">📈 国家战略：银发经济新引擎</h4>
+                        <p>2025年国务院专门发文促进文旅消费，将提升老年人旅游服务品质作为重点任务，这标志着老年人旅游已从社会福利上升为经济战略。通过门票优惠吸引老年客流，带动了交通、住宿、餐饮、康养等全产业链发展，形成了"薄门票、厚产业"的良性循环。</p>
+                    </div>
+                    <div style="background: #fff3e0; padding: 1.5rem; border-radius: 8px; border-left: 4px solid #ff9800;">
+                        <h4 style="color: #e65100; margin-bottom: 0.5rem;">❤️ 人文关怀：社会文明的温度刻度</h4>
+                        <p>以健康状况取代年龄约束的新导向，体现了对老年人个体差异的理解；要求景区完善无障碍设施、允许家属陪同，传递的是对行动不便老人的体贴。这些细致入微的制度设计，让老年人感受到的不仅是经济实惠，更是国家和社会对他们一生贡献的肯定与回馈。</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 风险模拟H5 -->
+    <section class="section" id="risk">
+        <h2 class="section-title">夕阳旅游风险模拟</h2>
+        
+        <!-- 游戏介绍折叠板块 -->
+        <div class="collapsible-section">
+            <div class="collapsible-header" onclick="toggleCollapsible(this)">
+                <h4>🎮 互动剧情游戏《夕阳旅游陷阱大冒险》（点击查看完整剧情）</h4>
+                <div class="collapsible-icon">+</div>
+            </div>
+            <div class="collapsible-content">
+                <p><strong>这是一款专为老年游客设计的沉浸式风险教育游戏，通过真实案例改编的互动剧情，让您在安全环境中体验并识别旅游陷阱。</strong></p>
+                
+                <div class="card-grid" style="margin-top: 1.5rem;">
+                    <div class="card">
+                        <div class="card-icon">👴</div>
+                        <h3>游戏主角</h3>
+                        <p>68岁的张大爷，在小区楼下捡到一张"桂林5日游仅999元"的宣传单，心动不已。您的每一个选择，都将决定他的旅行命运...</p>
+                    </div>
+                    <div class="card">
+                        <div class="card-icon">🎯</div>
+                        <h3>核心玩法</h3>
+                        <p>面对销售人员的热情推销、导游的软硬兼施、购物店的封闭营销，您需要在15个关键决策点做出选择，每个选择导向不同结局。</p>
+                    </div>
+                    <div class="card">
+                        <div class="card-icon">🏆</div>
+                        <h3>8种真实结局</h3>
+                        <p>从"维权成功型"到"悲剧警示型"，游戏包含8种不同结局，完整覆盖老年旅游中可能遇到的各种风险场景。</p>
+                    </div>
+                </div>
+                
+                <p style="margin-top: 1.5rem;"><strong>游戏特色：</strong></p>
+                <ul style="margin-left: 1rem; margin-top: 0.5rem;">
+                    <li>✅ <strong>真实案例改编：</strong>所有剧情均来自真实投诉案例和法院判决</li>
+                    <li>✅ <strong>法律知识点嵌入：</strong>关键节点自动弹出《旅游法》相关条款解读</li>
+                    <li>✅ <strong>风险决策测试：</strong>每个错误选择都会触发"风险警示"弹窗</li>
+                    <li>✅ <strong>证据保留教学：</strong>游戏内教授如何拍照、录音、索要发票等维权技能</li>
+                </ul>
+                
+                <p style="margin-top: 1rem; background: #e3f2fd; padding: 1rem; border-radius: 8px; border-left: 4px solid #2196f3;">
+                    <strong>💡 教育目标：</strong>通过沉浸式体验，让老年玩家在虚拟环境中"吃亏"，提高现实生活中的风险防范意识。游戏通关后，系统将生成个性化的《旅游安全攻略》。
+                </p>
+            </div>
+        </div>
+        
+        <!-- 游戏跳转区域 -->
+        <div class="h5-simulator">
+            <h3 style="font-size: 2rem; margin-bottom: 1rem;">🎮 《夕阳旅游陷阱大冒险》</h3>
+            <p style="font-size: 1.2rem; margin-bottom: 2rem; opacity: 0.9;">
+                互动式风险教育游戏 · 15个决策点 · 8种结局 · 全程法律指导
+            </p>
+            
+            <div class="h5-device">
+                <div class="h5-screen">
+                    <div class="h5-placeholder">
+                        <div style="font-size: 3.5rem; margin-bottom: 1.5rem;">🧳</div>
+                        <p style="font-size: 1.4rem; margin-bottom: 1rem; color: var(--color-dark); font-weight: 600;">
+                            张大爷的桂林之旅
+                        </p>
+                        <p style="font-size: 1rem; color: var(--color-gray); line-height: 1.6; margin-bottom: 2rem;">
+                            999元的诱惑背后，是馅饼还是陷阱？<br>
+                            您的选择，决定他的命运...
+                        </p>
+                        
+                        <!-- 游戏开始按钮 -->
+                        <button class="video-btn" onclick="startGame()" style="margin-bottom: 1rem; width: 80%; justify-content: center;">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" style="margin-right: 0.5rem;">
+                                <path d="M8 5v14l11-7z"/>
+                            </svg>
+                            开始游戏
+                        </button>
+                        
+                        <div class="h5-features">
+                            <span class="h5-feature-tag">剧情互动</span>
+                            <span class="h5-feature-tag">风险识别</span>
+                            <span class="h5-feature-tag">法律知识</span>
+                            <span class="h5-feature-tag">维权指南</span>
+                        </div>
+                        
+                        <!-- 游戏说明 -->
+                        <div style="margin-top: 1.5rem; padding-top: 1.5rem; border-top: 1px dashed #ccc; font-size: 0.85rem; color: #666;">
+                            <p>💡 <strong>游戏时长：</strong>约15-20分钟</p>
+                            <p>📱 <strong>支持设备：</strong>手机/平板/电脑</p>
+                            <p>🎯 <strong>适合人群：</strong>老年游客及家属</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 游戏亮点展示 -->
+            <div class="card-grid" style="margin-top: 2rem; max-width: 800px; margin-left: auto; margin-right: auto;">
+                <div class="card" style="background: var(--color-white); border: 2px solid rgba(255,154,158,0.2);">
+                    <div class="card-icon">⚠️</div>
+                    <h3>识别常见陷阱</h3>
+                    <ul>
+                        <li style="color: var(--color-dark); font-weight: 500;">低价团"馅饼"识别术</li>
+                        <li style="color: var(--color-dark); font-weight: 500;">购物店"洗脑"话术拆解</li>
+                        <li style="color: var(--color-dark); font-weight: 500;">合同"文字游戏"解析</li>
+                        <li style="color: var(--color-dark); font-weight: 500;">导游"软硬兼施"应对法</li>
+                    </ul>
+                </div>
+                <div class="card" style="background: var(--color-white); border: 2px solid rgba(255,154,158,0.2);">
+                    <div class="card-icon">⚖️</div>
+                    <h3>掌握维权武器</h3>
+                    <ul>
+                        <li style="color: var(--color-dark); font-weight: 500;">12301投诉热线使用指南</li>
+                        <li style="color: var(--color-dark); font-weight: 500;">证据链保留完整流程</li>
+                        <li style="color: var(--color-dark); font-weight: 500;">旅行社责任认定标准</li>
+                        <li style="color: var(--color-dark); font-weight: 500;">赔偿金额计算方式</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 法律保障 -->
+    <section class="section" id="law">
+        <h2 class="section-title">法律保障体系</h2>
+        
+        <!-- 核心法律依据折叠板块 -->
+        <div class="collapsible-section">
+            <div class="collapsible-header" onclick="toggleCollapsible(this)">
+                <h4>📜 核心法律依据详解</h4>
+                <div class="collapsible-icon">+</div>
+            </div>
+            <div class="collapsible-content">
+                <div style="background: #e3f2fd; padding: 1.5rem; border-radius: 8px; margin-bottom: 1rem;">
+                    <h5 style="color: #1565c0; margin-bottom: 0.5rem;">《中华人民共和国旅游法》</h5>
+                    <ul>
+                        <li><strong>第十一条：</strong>明确规定"残疾人、老年人、未成年人等旅游者在旅游活动中依照法律、法规和有关规定享受便利和优惠"</li>
+                        <li><strong>第七十九条：</strong>要求"旅游经营者组织、接待老年人、未成年人、残疾人等旅游者，应当采取相应的安全保障措施"</li>
+                        <li><strong>第三十五条：</strong>禁止旅行社以不合理低价组织旅游活动，诱骗旅游者，杜绝强制购物</li>
+                    </ul>
+                </div>
+                <p style="margin-top: 1rem;">此外，《老年人权益保障法》《民法典》《消费者权益保护法》共同构成了老年旅游权益的完整法律保护伞。</p>
+            </div>
+        </div>
+        
+        <!-- 专项服务规范折叠板块 -->
+        <div class="collapsible-section">
+            <div class="collapsible-header" onclick="toggleCollapsible(this)">
+                <h4>📋 《旅行社老年旅游服务规范》核心条款（点击查看）</h4>
+                <div class="collapsible-icon">+</div>
+            </div>
+            <div class="collapsible-content">
+                <p>2016年发布的《旅行社老年旅游服务规范》是关键性行业标准，主要内容包括：</p>
+                <div style="display: grid; gap: 1rem; margin-top: 1rem;">
+                    <div style="border-left: 4px solid var(--color-accent); padding-left: 1rem;">
+                        <h5>1. 年龄界定与参团权利</h5>
+                        <ul>
+                            <li>老年旅游者指60周岁及以上人群</li>
+                            <li><strong>不得限制老年游客参团年龄，拒绝70岁以上老人参团可能构成年龄歧视</strong></li>
+                        </ul>
+                    </div>
+                    <div style="border-left: 4px solid var(--color-success); padding-left: 1rem;">
+                        <h5>2. 安全保障要求</h5>
+                        <ul>
+                            <li>75岁以上老人报团应由成年直系家属签字，且宜有家属陪同</li>
+                            <li>包机、包船、旅游专列及100人以上老年团必须配备随团医生</li>
+                            <li>应出示《安全告知书》，明确安全风险</li>
+                        </ul>
+                    </div>
+                    <div style="border-left: 4px solid var(--color-warning); padding-left: 1rem;">
+                        <h5>3. 行程设计限制</h5>
+                        <ul>
+                            <li>连续乘坐汽车时间不应超过2小时</li>
+                            <li>连续游览时间不宜超过3小时</li>
+                            <li>老年旅游产品宜"一价全包"，不宜再安排自费项目</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- 旅行社法定义务折叠板块 -->
+        <div class="collapsible-section">
+            <div class="collapsible-header" onclick="toggleCollapsible(this)">
+                <h4>🏢 旅行社的法定义务与违法风险</h4>
+                <div class="collapsible-icon">+</div>
+            </div>
+            <div class="collapsible-content">
+                <ul>
+                    <li><strong>1. 更高的告知义务：</strong>法院判例明确，旅行社对老年旅游者应尽到更高的告知义务，需充分提示行程风险、身体要求等信息</li>
+                    <li><strong>2. 歧视性限制的违法性：</strong>中国人民大学法学院教授指出，旅游者享有平等参与权，旅行社不能因年龄歧视消费者。要求签署协议不违法，但内容必须公平合理，不能免除安全保障等主要义务</li>
+                    <li><strong>3. 健康证明与保险：</strong>实践中，旅行社常要求70岁以上老人提供近期健康证明（体检报告）；应为老年游客协商提供足额的旅游保险，覆盖高龄段游客</li>
+                </ul>
+            </div>
+        </div>
+        
+        <!-- 司法实践折叠板块 -->
+        <div class="collapsible-section">
+            <div class="collapsible-header" onclick="toggleCollapsible(this)">
+                <h4>⚖️ 司法实践与风险提示（点击查看典型案例）</h4>
+                <div class="collapsible-icon">+</div>
+            </div>
+            <div class="collapsible-content">
+                <div style="background: #fff3e0; border-left: 4px solid var(--color-warning); padding: 1.5rem; border-radius: 8px;">
+                    <h5 style="color: #e65100; margin-bottom: 1rem;">📌 典型案例：北京朝阳法院柴某摔伤案</h5>
+                    <p>68岁老人柴某在旅途中摔伤，法院审理认定旅行社存在以下违规行为：</p>
+                    <ul style="margin-top: 0.5rem;">
+                        <li>安排连续乘车超2小时</li>
+                        <li>未出示《安全告知书》</li>
+                        <li>未配备随团医生</li>
+                    </ul>
+                    <p style="margin-top: 1rem; font-weight: 600; color: #e65100;">判决结果：旅行社承担20%赔偿责任</p>
+                </div>
+                <p style="margin-top: 1.5rem;"><strong>常见侵权现象：</strong></p>
+                <ul>
+                    <li>强制要求高龄老人签"免责协议"规避责任</li>
+                    <li>设置"隐性收费"（如电瓶车、缆车等小交通费）</li>
+                    <li>以"购买力不足"为由拒接老年团</li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="card-grid" style="margin-top: 2rem;">
+            <div class="card">
+                <div class="card-icon">📜</div>
+                <h3>核心法律</h3>
+                <ul>
+                    <li>《中华人民共和国旅游法》</li>
+                    <li>《老年人权益保障法》</li>
+                    <li>《民法典》合同规范</li>
+                    <li>《消费者权益保护法》</li>
+                </ul>
+            </div>
+            <div class="card">
+                <div class="card-icon">⚖️</div>
+                <h3>权利保障</h3>
+                <ul>
+                    <li>禁止年龄歧视（70岁+可参团）</li>
+                    <li>更高标准的告知义务</li>
+                    <li>安全保障措施强制要求</li>
+                    <li>平等参与权受法律保护</li>
+                </ul>
+            </div>
+            <div class="card">
+                <div class="card-icon">🛡️</div>
+                <h3>维权指南</h3>
+                <ul>
+                    <li>拒绝不合理"免责协议"</li>
+                    <li>保留合同、告知书等证据</li>
+                    <li>向文旅部门投诉举报</li>
+                    <li>通过法律途径解决纠纷</li>
+                </ul>
+            </div>
+        </div>
+        
+        <!-- 重要提醒折叠板块 -->
+        <div class="collapsible-section" style="margin-top: 2rem; background: #fff3e0; border-radius: 12px; padding: 1rem;">
+            <div class="collapsible-header" onclick="toggleCollapsible(this)" style="background: transparent;">
+                <h4 style="color: #e65100;">⚠️ 重要提醒：老年人旅游维权必读</h4>
+                <div class="collapsible-icon" style="color: #e65100;">+</div>
+            </div>
+            <div class="collapsible-content" style="background: transparent;">
+                <ol style="margin-left: 1rem;">
+                    <li style="margin-bottom: 0.8rem;"><strong>年龄限制非法：</strong>任何旅行社不得设定参团年龄上限，老人可依法维权</li>
+                    <li style="margin-bottom: 0.8rem;"><strong>保留证据：</strong>报名时应要求旅行社明确服务标准，保留合同、告知书等证据</li>
+                    <li style="margin-bottom: 0.8rem;"><strong>理性维权：</strong>如遇歧视或侵权，可向文旅部门投诉或通过法律途径解决</li>
+                </ol>
+                <p style="margin-top: 1rem; background: rgba(255, 152, 0, 0.1); padding: 1rem; border-radius: 8px;">
+                    <strong>特别提示：</strong>当前老年旅游市场存在法律规定与执行脱节的问题，监管部门正加大整治力度。建议老年人选择正规旅行社，优先考虑有"银发旅游"专门产品的机构。
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 结语 -->
+    <section class="section">
+        <div class="conclusion">
+            <h2>银发旅游的文明刻度</h2>
+            <p>说到底，老年人旅游的繁荣，不只是经济账本上的"银发经济"，更是社会文明的"温度刻度"。</p>
+            <p>当爸妈的朋友圈比我们的地图更丰富时，他们买的不仅是一张门票，而是被时代看见、被社会尊重的尊严。从"舍不得花钱"到"说走就走"，从"数字鸿沟"到"会用短视频订民宿"，这一代"新老年"用脚步丈量着政策的诚意。</p>
+            <p>而法律要做的，就是让他们的每一步都走得踏实——不因年龄被挡在团外，不因身体被"免责条款"困住，不因维权难而忍气吞声。</p>
+            <p><strong>毕竟，善待今天的老人，就是善待明天的自己。这3亿人的旅行革命，终将成为衡量我们社会成熟度的最佳标尺。</strong></p>
+        </div>
+    </section>
+
+    <script>
+        // ============== 数据配置 ============== 
+        const DATA_CONFIG = {
+            province: {
+                '全国': { samplePopulation: 228252, percentage: 15.4, rank: '-', population: 140000 },
+                '辽宁省': { samplePopulation: 9273, percentage: 21.1, rank: 1, population: 4197 },
+                '上海市': { samplePopulation: 5123, percentage: 19.5, rank: 2, population: 2487 },
+                '重庆市': { samplePopulation: 6353, percentage: 18.9, rank: 3, population: 3205 },
+                '黑龙江省': { samplePopulation: 6065, percentage: 18.8, rank: 4, population: 3099 },
+                '吉林省': { samplePopulation: 4594, percentage: 18.7, rank: 5, population: 2407 },
+                '天津市': { samplePopulation: 2572, percentage: 17.9, rank: 6, population: 1363 },
+                '江苏省': { samplePopulation: 16569, percentage: 17.6, rank: 7, population: 8505 },
+                '四川省': { samplePopulation: 16268, percentage: 17.6, rank: 8, population: 8372 },
+                '山东省': { samplePopulation: 18577, percentage: 16.6, rank: 9, population: 10152 },
+                '湖南省': { samplePopulation: 11386, percentage: 16.5, rank: 10, population: 6604 },
+                '河北省': { samplePopulation: 12640, percentage: 16.2, rank: 11, population: 7420 },
+                '湖北省': { samplePopulation: 10418, percentage: 16.1, rank: 12, population: 5830 },
+                '安徽省': { samplePopulation: 10228, percentage: 15.9, rank: 13, population: 6127 },
+                '北京市': { samplePopulation: 3650, percentage: 15.9, rank: 14, population: 2188 },
+                '内蒙古自治区': { samplePopulation: 3899, percentage: 15.5, rank: 15, population: 2404 },
+                '浙江省': { samplePopulation: 10756, percentage: 15.4, rank: 16, population: 6540 },
+                '山西省': { samplePopulation: 5549, percentage: 15.2, rank: 17, population: 3480 },
+                '河南省': { samplePopulation: 15389, percentage: 14.9, rank: 18, population: 9605 },
+                '陕西省': { samplePopulation: 6338, percentage: 14.5, rank: 19, population: 3952 },
+                '甘肃省': { samplePopulation: 3542, percentage: 13.6, rank: 20, population: 2490 },
+                '江西省': { samplePopulation: 6411, percentage: 13.5, rank: 21, population: 4518 },
+                '广西壮族自治区': { samplePopulation: 7310, percentage: 13.2, rank: 22, population: 5012 },
+                '福建省': { samplePopulation: 5561, percentage: 12.6, rank: 23, population: 4154 },
+                '贵州省': { samplePopulation: 5216, percentage: 12.3, rank: 24, population: 3856 },
+                '海南省': { samplePopulation: 1284, percentage: 11.7, rank: 25, population: 1020 },
+                '云南省': { samplePopulation: 5880, percentage: 11.4, rank: 26, population: 4673 },
+                '宁夏回族自治区': { samplePopulation: 806, percentage: 10.5, rank: 27, population: 728 },
+                '青海省': { samplePopulation: 654, percentage: 10.4, rank: 28, population: 592 },
+                '广东省': { samplePopulation: 13330, percentage: 9.5, rank: 29, population: 12601 },
+                '新疆维吾尔自治区': { samplePopulation: 2376, percentage: 8.7, rank: 30, population: 2585 },
+                '西藏自治区': { samplePopulation: 234, percentage: 6.1, rank: 31, population: 364 }
+            }
+        };
+
+        // ============== 滚动动画 ============== 
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, { threshold: 0.15 });
+
+        document.querySelectorAll('.section').forEach(section => {
+            observer.observe(section);
+        });
+
+        // ============== 粒子背景 ============== 
+        function initParticles() {
+            const container = document.getElementById('particles');
+            if (!container) return;
+            
+            const particleCount = window.innerWidth > 768 ? 50 : 25;
+            for (let i = 0; i < particleCount; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                const size = Math.random() * 6 + 2;
+                particle.style.width = `${size}px`;
+                particle.style.height = `${size}px`;
+                particle.style.left = `${Math.random() * 100}%`;
+                particle.style.top = `${Math.random() * 100}%`;
+                particle.style.animationDelay = `${Math.random() * 25}s`;
+                particle.style.animationDuration = `${20 + Math.random() * 15}s`;
+                container.appendChild(particle);
+            }
+        }
+
+        // ============== 生成静态表格 ============== 
+        function generateStaticTable() {
+            const tbody = document.getElementById('province-data-tbody');
+            if (!tbody) return;
+
+            // 获取所有省份数据（排除全国）
+            const provinces = Object.entries(DATA_CONFIG.province)
+                .filter(([name]) => name !== '全国')
+                .sort((a, b) => a[1].rank - b[1].rank);
+
+            let html = '';
+            let severeAgingCount = 0; // 重度老龄化省市计数
+
+            provinces.forEach(([name, data]) => {
+                // 判断老龄化程度
+                let levelClass = '';
+                let levelIndicator = '';
+                if (data.percentage >= 18) {
+                    levelClass = 'level-high';
+                    levelIndicator = '🔴';
+                    severeAgingCount++;
+                } else if (data.percentage >= 14) {
+                    levelClass = 'level-medium';
+                    levelIndicator = '🟡';
+                    severeAgingCount++;
+                } else {
+                    levelClass = 'level-low';
+                    levelIndicator = '🟢';
+                }
+
+                // 排名徽章
+                let rankBadgeClass = '';
+                let rankBadgeText = '';
+                if (data.rank <= 5) {
+                    rankBadgeClass = 'rank-top-5';
+                    rankBadgeText = `TOP ${data.rank}`;
+                } else if (data.rank <= 10) {
+                    rankBadgeClass = 'rank-top-10';
+                    rankBadgeText = `第 ${data.rank}`;
+                } else if (data.rank <= 20) {
+                    rankBadgeClass = 'rank-top-20';
+                    rankBadgeText = `第 ${data.rank}`;
+                } else {
+                    rankBadgeClass = 'rank-low';
+                    rankBadgeText = `第 ${data.rank}`;
+                }
+
+                // 格式化人口数据
+                const formattedPopulation = data.samplePopulation.toLocaleString();
+
+                html += `
+                    <tr>
+                        <td>
+                            <div class="prov-name ${levelClass}">
+                                <span class="level-indicator"></span>
+                                ${levelIndicator} ${name}
+                            </div>
+                        </td>
+                        <td class="prov-value">${formattedPopulation} 人</td>
+                        <td class="prov-percent">${data.percentage}%</td>
+                        <td class="prov-rank">
+                            <span class="rank-badge ${rankBadgeClass}">${rankBadgeText}</span>
+                        </td>
+                    </tr>
+                `;
+            });
+
+            // 添加全国数据作为表头行
+            const nationalRow = `
+                <tr class="highlight-row">
+                    <td>
+                        <div class="prov-name">
+                            📊 ${DATA_CONFIG.province['全国'].rank}
+                        </div>
+                    </td>
+                    <td class="prov-value">${DATA_CONFIG.province['全国'].samplePopulation.toLocaleString()} 人</td>
+                    <td class="prov-percent">${DATA_CONFIG.province['全国'].percentage}%</td>
+                    <td class="prov-rank">
+                        <span class="rank-badge rank-top-10">平均值</span>
+                    </td>
+                </tr>
+            `;
+            
+            tbody.innerHTML = nationalRow + html;
+
+            // 更新统计卡片
+            document.getElementById('high-aging-count').textContent = severeAgingCount;
+            document.getElementById('max-percentage').textContent = 
+                DATA_CONFIG.province['辽宁省'].percentage + '%';
+        }
+
+        // ============== 智能导航 ============== 
+        let lastScrollTop = 0;
+        let navbar = document.getElementById('navbar');
+        
+        function updateActiveNav() {
+            const sections = document.querySelectorAll('.section, .hero-section');
+            const navLinks = document.querySelectorAll('nav a');
+            const scrollPosition = window.pageYOffset + 100;
+            
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.offsetHeight;
+                const sectionId = section.getAttribute('id');
+                
+                if (scrollPosition >= sectionTop && scrollPosition < sectionTop + sectionHeight) {
+                    navLinks.forEach(link => {
+                        link.classList.remove('active');
+                        if (link.getAttribute('data-section') === sectionId) {
+                            link.classList.add('active');
+                        }
+                    });
+                }
+            });
+            
+            const scrollTop = window.pageYOffset;
+            if (scrollTop > lastScrollTop && scrollTop > 200) {
+                navbar.classList.add('hidden');
+            } else {
+                navbar.classList.remove('hidden');
+            }
+            lastScrollTop = scrollTop;
+        }
+
+        function scrollToSection(sectionId) {
+            const section = document.getElementById(sectionId);
+            if (section) {
+                const navHeight = navbar.offsetHeight;
+                const sectionTop = section.offsetTop - navHeight;
+                window.scrollTo({ top: sectionTop, behavior: 'smooth' });
+            }
+        }
+
+        // ============== 可折叠组件 ============== 
+        function toggleCollapsible(header) {
+            const content = header.nextElementSibling;
+            const isExpanded = header.classList.contains('expanded');
+            
+            if (isExpanded) {
+                header.classList.remove('expanded');
+                content.classList.remove('expanded');
+            } else {
+                header.classList.add('expanded');
+                content.classList.add('expanded');
+            }
+        }
+
+        // ============== 游戏启动函数 ============== 
+        function startGame() {
+            window.open('http://xiyanglvyou.natapp1.cc', '_blank');
+        }
+
+        // ============== 视频播放 ============== 
+        function openVideo(url) {
+            const modal = document.createElement('div');
+            modal.style.cssText = `
+                position: fixed;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100%;
+                background: rgba(0,0,0,0.92);
+                z-index: 9999;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                padding: 2rem;
+                backdrop-filter: blur(10px);
+            `;
+            
+            // 创建关闭按钮
+            const closeBtn = document.createElement('button');
+            closeBtn.innerHTML = '×';
+            closeBtn.style.cssText = `
+                position: absolute;
+                top: 30px;
+                right: 30px;
+                width: 50px;
+                height: 50px;
+                border: none;
+                background: rgba(255,255,255,0.2);
+                backdrop-filter: blur(10px);
+                border-radius: 50%;
+                color: white;
+                font-size: 30px;
+                cursor: pointer;
+                transition: all 0.3s ease;
+                z-index: 10000;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+            `;
+            
+            closeBtn.onmouseover = () => {
+                closeBtn.style.background = 'rgba(255,255,255,0.3)';
+                closeBtn.style.transform = 'scale(1.1)';
+            };
+            closeBtn.onmouseout = () => {
+                closeBtn.style.background = 'rgba(255,255,255,0.2)';
+                closeBtn.style.transform = 'scale(1)';
+            };
+            
+            // 创建视频容器
+            const videoContainer = document.createElement('div');
+            videoContainer.style.cssText = `
+                position: relative;
+                max-width: 90%;
+                max-height: 90%;
+            `;
+            
+            const video = document.createElement('video');
+            video.src = url;
+            video.controls = true;
+            video.style.cssText = `
+                width: 100%;
+                height: 100%;
+                max-height: 80vh;
+                border-radius: 12px;
+                box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+            `;
+            
+            // 创建提示文字
+            const hint = document.createElement('div');
+            hint.innerHTML = '💡 点击视频外区域或右上角按钮返回';
+            hint.style.cssText = `
+                position: absolute;
+                bottom: -50px;
+                left: 50%;
+                transform: translateX(-50%);
+                color: rgba(255,255,255,0.7);
+                font-size: 14px;
+                white-space: nowrap;
+                transition: opacity 0.5s ease;
+            `;
+            
+            videoContainer.appendChild(video);
+            videoContainer.appendChild(hint);
+            modal.appendChild(closeBtn);
+            modal.appendChild(videoContainer);
+            document.body.appendChild(modal);
+            
+            // 点击按钮关闭
+            closeBtn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                video.pause();
+                document.body.removeChild(modal);
+            });
+            
+            // 点击背景关闭
+            modal.addEventListener('click', () => {
+                video.pause();
+                document.body.removeChild(modal);
+            });
+            
+            // 5秒后隐藏提示文字
+            setTimeout(() => {
+                hint.style.opacity = '0';
+            }, 5000);
+            
+            // 自动播放
+            video.play().catch(err => {
+                alert('视频加载失败：' + err.message);
+                document.body.removeChild(modal);
+            });
+        }
+
+        // ============== 工具函数 ============== 
+        function formatNumber(num) {
+            if (num >= 100000000) return (num / 100000000).toFixed(1) + '亿';
+            if (num >= 10000) return (num / 10000).toFixed(0) + '万';
+            return num.toLocaleString();
+        }
+
+        // ============== 全局事件监听 ============== 
+        window.addEventListener('scroll', updateActiveNav);
+        
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') {
+                // 关闭所有可能打开的弹窗
+                const panels = document.querySelectorAll('.collapsible-header.expanded');
+                panels.forEach(panel => {
+                    panel.classList.remove('expanded');
+                    panel.nextElementSibling.classList.remove('expanded');
+                });
+            }
+        });
+
+        // ============== 页面初始化 ============== 
+        document.addEventListener('DOMContentLoaded', function() {
+            initParticles();
+            generateStaticTable();
+        });
+
+        // ============== 性能优化 ============== 
+        function debounce(func, wait) {
+            let timeout;
+            return function executedFunction(...args) {
+                const later = () => {
+                    clearTimeout(timeout);
+                    func(...args);
+                };
+                clearTimeout(timeout);
+                timeout = setTimeout(later, wait);
+            };
+        }
+        
+        window.addEventListener('scroll', debounce(updateActiveNav, 10));
+    </script>
+</body>
+</html>
